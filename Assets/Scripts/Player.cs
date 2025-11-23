@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class Player: MonoBehaviour
 {
@@ -40,5 +41,15 @@ public class Player: MonoBehaviour
         {
             rb.velocity = Vector2.zero;
         }
+    } // end update
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Block")
+        {
+            SceneManager.LoadScene("Game");
+
+        }
+
     }
 }
