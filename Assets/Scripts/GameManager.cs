@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class GameManager: MonoBehaviour
 {
@@ -11,6 +12,17 @@ public class GameManager: MonoBehaviour
 
     bool gameStarted = false;
 
+    public GameObject tapText;
+    public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI highScoreText;
+    int score = 0;
+    public static int highScore = 0;
+
+    private void Awake()
+    {
+        highScoreText.text = highScore.ToString();
+    }
+
     void Update()
     {
         // Wait for the first touch to start the game
@@ -18,8 +30,8 @@ public class GameManager: MonoBehaviour
         {
             StartSpawning();
             gameStarted = true;
+            tapText.SetActive(false);
         }
-
     }
 
     // Start spawning blocks at regular intervals
@@ -35,5 +47,13 @@ public class GameManager: MonoBehaviour
         spawnPosition.x = Random.Range(-maxX, maxX);
 
         Instantiate(block, spawnPosition, Quaternion.identity);
+
+        score++;
+        scoreText.text = score.ToString();
+        if (score > highScore)
+        {
+            highScore = score;
+            highScoreText.text = highScore.ToString();
+        }
     }
 }

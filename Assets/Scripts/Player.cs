@@ -48,8 +48,6 @@ public class Player: MonoBehaviour
         if (collision.gameObject.tag == "Block")
         {
             SceneManager.LoadScene("Game");
-
         }
-
     }
 }
